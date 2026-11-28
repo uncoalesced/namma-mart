@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 .wrangler/
 .env
@@ -13,3 +13,6 @@ assets_items_ui.zip
 AGENTS.md
 CLAUDE.md
 GEMINI.md
+ad-video/
+projects/
+.manus/
