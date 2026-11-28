@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const SFX_DIR = path.resolve(process.cwd(), 'public/assets/sfx');
+const SFX_DIR = path.resolve(process.cwd(), 'assets/sfx');
 const EXPECTED_WAVS = [
   'sfx_alarm.wav',
   'sfx_cash.wav',
@@ -12,6 +12,17 @@ const EXPECTED_WAVS = [
   'sfx_scan.wav',
   'sfx_upi.wav',
 ];
+
+describe('Namma Mart centralized asset layout audit', () => {
+  it('stores favicon and self-hosted fonts under root assets/ with zero legacy public/assets or public/fonts', () => {
+    const root = process.cwd();
+    expect(fs.existsSync(path.join(root, 'assets/logo/favicon.svg'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'assets/fonts/JetBrainsMono-VF.ttf'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'assets/fonts/IBMPlexSans-VF.ttf'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'public/assets'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'public/fonts'))).toBe(false);
+  });
+});
 
 describe('Namma Mart WAV sound effects audit', () => {
   it('contains exactly the 6 staged WAV sound files', () => {

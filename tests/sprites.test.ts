@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { PALETTE_HEX } from '../src/types/contracts';
 import { ALL_SPRITE_FILES } from '../src/assets/spriteManifest';
 
-const SPRITE_DIR = path.resolve(process.cwd(), 'public/assets/sprites');
+const SPRITE_DIR = path.resolve(process.cwd(), 'assets/sprites');
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
 function hexToRgb(hex: string): [number, number, number] {

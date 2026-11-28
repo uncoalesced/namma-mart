@@ -1,6 +1,6 @@
 # Namma Mart: 30-Second Launch Ad & Product Illustration Brief (For Manus AI)
 
-Drop this file directly into Manus AI alongside `public/assets/sprites/` and `public/favicon.svg` to render the 30-second Namma Mart showcase ad.
+Drop this file directly into Manus AI alongside `assets/sprites/` and `assets/logo/favicon.svg` to render the 30-second Namma Mart showcase ad.
 
 ## Copy-Paste Prompt for Manus AI
 
@@ -10,7 +10,7 @@ Render a crisp, high-energy 30.0-second (1920x1080, 30 fps) animated product ill
 Follow the attached MANUS_30S_AD_VIDEO_BRIEF.md literally:
 1. Locked Traditional Palette ONLY (#091433 midnight ground, #394f3d forest, #ebd6b4 parchment, #9c451b terracotta, #561118 oxblood, plus #14203f surface, #363b4d 1px border, #a79c8e muted).
 2. Flat geometric vector + crisp low-poly 3D aesthetic. Use 1px solid borders, 4px button/chip radii, 10px card radii, JetBrains Mono for headings/HUD numerals/labels, and IBM Plex Sans for customer dialogue and reviews.
-3. Composite the supplied 14 PNG sprites from public/assets/sprites/ and the 9x9 Mosaic mark from public/favicon.svg (center cell empty, never filled).
+3. Composite the supplied 14 PNG sprites from assets/sprites/ and the 9x9 Mosaic mark from assets/logo/favicon.svg (center cell empty, never filled).
 4. Strictly ZERO AI slop: no CSS/film gradients, no neon glow, no drop-shadows, no glass blur, no pill badges, no generic stock footage, no bounce overshoot, no emojis, and no em-dashes. Transitions are crisp 150ms ease-out cuts and kinetic slides.
 ```
 
@@ -30,9 +30,9 @@ Follow the attached MANUS_30S_AD_VIDEO_BRIEF.md literally:
 | `oxblood` | `#561118` | Chaos event banner (`UPI SERVER DOWN`, `RAIN SURGE`, `SILK BOARD RUSH`), Silk Board barricades |
 
 ### Typography & Geometry Rules
-- **Headings, HUD Numerals, Wordmarks & Tags:** `JetBrains Mono` (`public/fonts/JetBrainsMono-VF.ttf`), weight `600`, tracking `-0.01em`, `tabular-nums` for live INR revenue and 90s countdown digits. Eyebrows uppercase at `+0.08em` tracking in `#a79c8e`.
-- **Dialogue & Review Body Copy:** `IBM Plex Sans` (`public/fonts/IBMPlexSans-VF.ttf`), weights `400`/`500`/`600`, line-height `1.55`.
-- **Brand Mark:** `public/favicon.svg` (9x9 Mosaic grid on `#091433`, center cell `(4,4)` strictly empty).
+- **Headings, HUD Numerals, Wordmarks & Tags:** `JetBrains Mono` (`assets/fonts/JetBrainsMono-VF.ttf`), weight `600`, tracking `-0.01em`, `tabular-nums` for live INR revenue and 90s countdown digits. Eyebrows uppercase at `+0.08em` tracking in `#a79c8e`.
+- **Dialogue & Review Body Copy:** `IBM Plex Sans` (`assets/fonts/IBMPlexSans-VF.ttf`), weights `400`/`500`/`600`, line-height `1.55`.
+- **Brand Mark:** `assets/logo/favicon.svg` (9x9 Mosaic grid on `#091433`, center cell `(4,4)` strictly empty).
 - **Wordmark:** lowercase `namma mart` and footer `engineered by uncoalesced`.
 - **Radii & Borders:** `4px` on buttons, timers, and progress bars; `10px` on cards and the final receipt panel. Always `1px solid #363b4d` (or `#ebd6b4` on highlighted CTA/alert bars). Zero rounded pills, zero blur, zero drop shadows, zero gradients.
 
@@ -41,31 +41,31 @@ Follow the attached MANUS_30S_AD_VIDEO_BRIEF.md literally:
 ## 2. Supplied Local Assets to Composite
 
 Stage these files from the repository:
-- Mark & Fonts: `public/favicon.svg`, `public/fonts/JetBrainsMono-VF.ttf`, `public/fonts/IBMPlexSans-VF.ttf`
+- Mark & Fonts: `assets/logo/favicon.svg`, `assets/fonts/JetBrainsMono-VF.ttf`, `assets/fonts/IBMPlexSans-VF.ttf`
 - Role Badges (`512x512` RGBA, Traditional palette):
-  - `public/assets/sprites/role_stock.png`
-  - `public/assets/sprites/role_billing.png`
-  - `public/assets/sprites/role_delivery.png`
-  - `public/assets/sprites/role_manager.png`
+  - `assets/sprites/role_stock.png`
+  - `assets/sprites/role_billing.png`
+  - `assets/sprites/role_delivery.png`
+  - `assets/sprites/role_manager.png`
 - Grocery Items (`512x512` RGBA):
-  - `public/assets/sprites/item_milk.png` (Nandini Blue Milk, INR 28)
-  - `public/assets/sprites/item_maggi.png` (Maggi Masala, INR 15)
-  - `public/assets/sprites/item_coffee.png` (Filter Coffee Powder, INR 185)
-  - `public/assets/sprites/item_chips.png` (Lay's Magic Masala, INR 20)
-  - `public/assets/sprites/item_coconut.png` (Tender Coconut, INR 50)
-  - `public/assets/sprites/item_toffee.png` (Eclairs INR 2 change)
+  - `assets/sprites/item_milk.png` (Nandini Blue Milk, INR 28)
+  - `assets/sprites/item_maggi.png` (Maggi Masala, INR 15)
+  - `assets/sprites/item_coffee.png` (Filter Coffee Powder, INR 185)
+  - `assets/sprites/item_chips.png` (Lay's Magic Masala, INR 20)
+  - `assets/sprites/item_coconut.png` (Tender Coconut, INR 50)
+  - `assets/sprites/item_toffee.png` (Eclairs INR 2 change)
 - Station Props (`512x512` RGBA, Traditional palette):
-  - `public/assets/sprites/prop_crate.png`
-  - `public/assets/sprites/prop_upi_stand.png`
-  - `public/assets/sprites/prop_bag.png` (with 9x9 Mosaic mark patch)
-  - `public/assets/sprites/prop_router.png`
+  - `assets/sprites/prop_crate.png`
+  - `assets/sprites/prop_upi_stand.png`
+  - `assets/sprites/prop_bag.png` (with 9x9 Mosaic mark patch)
+  - `assets/sprites/prop_router.png`
 
 ---
 
 ## 3. 30-Second Storyboard (1920x1080, 30 fps)
 
 ### Beat 01 | 0.0s - 3.5s | Cold Open & Hook
-- **Visual:** `#091433` canvas with a 1px `#363b4d` outer frame. The 9x9 `MosaicMark` (`public/favicon.svg`) snaps in cell-by-cell (`150ms` stagger, center cell strictly empty). Eyebrow: `INDIRANAGAR | FRIDAY 19:00 IST`. Headline in `JetBrains Mono`: `One Kirana. One Scooter. 90 Seconds.` Sub-line: `namma mart`.
+- **Visual:** `#091433` canvas with a 1px `#363b4d` outer frame. The 9x9 `MosaicMark` (`assets/logo/favicon.svg`) snaps in cell-by-cell (`150ms` stagger, center cell strictly empty). Eyebrow: `INDIRANAGAR | FRIDAY 19:00 IST`. Headline in `JetBrains Mono`: `One Kirana. One Scooter. 90 Seconds.` Sub-line: `namma mart`.
 - **SFX:** Crisp low-mid marimba/synth pulse (`128 BPM`).
 
 ### Beat 02 | 3.5s - 8.5s | Inside the 3D Kirana (`[01]` Stock & `[02]` Billing)
@@ -94,4 +94,4 @@ Stage these files from the repository:
   - Customer Review (`IBM Plex Sans`): `"Ordered Maggi during Silk Board rain, Anna showed up in 10 mins with hot filter coffee." - 5.0 Stars`
 
 ### Beat 07 | 27.5s - 30.0s | Closing Lockup
-- **Visual:** Hard cut (`150ms`) to `#091433` midnight canvas. Centered `MosaicMark` (`public/favicon.svg`) beside `namma mart` (`JetBrains Mono`), URL pill-free tag `namma-mart.uncoalesced.com`, and bottom hairline footer `3D WEBGL | CLIENT-SIDE | ENGINEERED BY UNCOALESCED`. Hold clean for final 1.5s.
+- **Visual:** Hard cut (`150ms`) to `#091433` midnight canvas. Centered `MosaicMark` (`assets/logo/favicon.svg`) beside `namma mart` (`JetBrains Mono`), URL pill-free tag `namma-mart.uncoalesced.com`, and bottom hairline footer `3D WEBGL | CLIENT-SIDE | ENGINEERED BY UNCOALESCED`. Hold clean for final 1.5s.

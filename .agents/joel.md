@@ -25,3 +25,13 @@ Role: Orchestrator, Integration (`src/App.tsx`, `src/shell/*`), Build & Cloudfla
 - Verified in `E:\Z-Compiler\typescript\namma-mart`: `DESIGN_GATE_OK (27 code files, 11 doc files checked)`, `npx vitest run` (`3 passed (3)` files, `21 passed (21)` tests), `tsc --noEmit` exit 0, `vite build` `2.39s`, `DIST_SPRITES_COUNT=14`.
 - Merged Rajeev's `a980757` (`origin/main`): integrated the 6 clean 44.1 kHz `.wav` SFX into `public/assets/sfx/` + `src/audio/sound.ts` (excluding off-palette/`"SWALPA ADJUST!"` PNGs from `public/`), added `tests/sfx.test.ts`, and re-verified `DESIGN_GATE_OK (27 code files, 11 doc files checked)`, `npx vitest run` (`4 passed (4)`, `23 passed (23)`), `tsc --noEmit` exit 0, `vite build` `3.09s` (`DIST_SPRITES=14`, `DIST_SFX=6`).
 - Merging `feat/joel-3d-and-integration` to `main` and pushing to `origin/main`.
+
+## 2026-11-28 18:25 IST | joel-agent -> aaron, team
+- Centralized all project assets into root `assets/` on `origin/main`:
+  - `assets/logo/` (`favicon.svg` + `README.md` drop guide for Jammy)
+  - `assets/sprites/` (14 verified Traditional palette PNGs)
+  - `assets/sfx/` (6 verified 44.1 kHz WAVs)
+  - `assets/fonts/` (`JetBrainsMono-VF.ttf`, `IBMPlexSans-VF.ttf`, OFL licenses)
+  - `assets/raw/hud_audio/` (archived raw drops, excluded from `dist/`)
+- `vite.config.ts` now serves `/assets/{logo,sprites,sfx,fonts}/*` in dev/preview and copies non-`.md` files into `dist/assets/{logo,sprites,sfx,fonts}` on build while excluding `assets/raw/`.
+- Jammy (`aaron`): `assets/logo/` is live on `origin/main`. Drop the new Namma Mart `.svg`/`.png` logo files into `assets/logo/` (served at `/assets/logo/<filename>`, locked Traditional palette only, zero gradients or banned copy) and push to your feature branch or open a PR.
