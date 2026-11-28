@@ -22,6 +22,11 @@ import {
   StationId,
 } from '../types/contracts';
 import { ITEM_LIST } from '../core/items';
+import {
+  ITEM_SPRITES,
+  PROP_SPRITES,
+  TOFFEE_SPRITE,
+} from '../assets/spriteManifest';
 
 export interface StationOverlayProps {
   state: GameState;
@@ -70,6 +75,13 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
       <aside className="fixed right-4 bottom-4 z-20 w-full max-w-sm bg-midnight border border-border rounded-[10px] p-4 text-parchment space-y-3">
         <div className="flex items-center justify-between border-b border-border pb-2">
           <div className="flex items-center gap-2">
+            <img
+              src={PROP_SPRITES.bag}
+              alt="Delivery Bag"
+              width={24}
+              height={24}
+              className="w-6 h-6 rounded-[4px] border border-border bg-surface object-contain p-0.5 shrink-0"
+            />
             <Bike className="w-4 h-4 text-terracotta" strokeWidth={1.75} />
             <span className="nm-heading text-sm">STREET DELIVERY</span>
           </div>
@@ -214,6 +226,13 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between border-b border-border pb-2">
                 <div className="flex items-center gap-2">
+                  <img
+                    src={PROP_SPRITES.crate}
+                    alt="Stock Crate"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 rounded-[4px] border border-border bg-surface object-contain p-0.5 shrink-0"
+                  />
                   <Package className="w-4 h-4 text-terracotta" strokeWidth={1.75} />
                   <h3 className="nm-heading text-sm">SHELF STOCK & CRATES</h3>
                 </div>
@@ -228,15 +247,24 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
                       key={item.id}
                       className="px-3 py-2 bg-surface flex items-center justify-between gap-2"
                     >
-                      <div>
-                        <p className="text-xs font-medium text-parchment">{item.label}</p>
-                        <p
-                          className={`nm-numeral text-xs ${
-                            isLow ? 'text-terracotta' : 'text-muted'
-                          }`}
-                        >
-                          Stock: {stock} / {SHIFT_CONFIG.MAX_SHELF_STOCK} | INR {item.priceInr}
-                        </p>
+                      <div className="flex items-center gap-2.5">
+                        <img
+                          src={ITEM_SPRITES[item.id]}
+                          alt={item.label}
+                          width={28}
+                          height={28}
+                          className="w-7 h-7 rounded-[4px] border border-border bg-midnight object-contain p-0.5 shrink-0"
+                        />
+                        <div>
+                          <p className="text-xs font-medium text-parchment">{item.label}</p>
+                          <p
+                            className={`nm-numeral text-xs ${
+                              isLow ? 'text-terracotta' : 'text-muted'
+                            }`}
+                          >
+                            Stock: {stock} / {SHIFT_CONFIG.MAX_SHELF_STOCK} | INR {item.priceInr}
+                          </p>
+                        </div>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -270,6 +298,13 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
             <div className="space-y-3">
               <div className="flex items-center justify-between border-b border-border pb-2">
                 <div className="flex items-center gap-2">
+                  <img
+                    src={PROP_SPRITES.upi_stand}
+                    alt="UPI Stand"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 rounded-[4px] border border-border bg-surface object-contain p-0.5 shrink-0"
+                  />
                   <Receipt className="w-4 h-4 text-terracotta" strokeWidth={1.75} />
                   <h3 className="nm-heading text-sm">BILLING COUNTER</h3>
                 </div>
@@ -339,12 +374,19 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
                         type="button"
                         disabled={frontCustomer.toffeeGiven}
                         onClick={() => onAction({ type: 'GIVE_TOFFEE_CHANGE' })}
-                        className={`px-3 py-2 rounded-[4px] border font-mono text-xs uppercase ${
+                        className={`px-3 py-2 rounded-[4px] border font-mono text-xs uppercase flex items-center gap-1.5 ${
                           frontCustomer.toffeeGiven
                             ? 'bg-forest border-parchment text-parchment cursor-default'
                             : 'bg-terracotta border-parchment text-parchment cursor-pointer'
                         }`}
                       >
+                        <img
+                          src={TOFFEE_SPRITE}
+                          alt="Eclairs"
+                          width={18}
+                          height={18}
+                          className="w-4.5 h-4.5 rounded-[4px] bg-midnight object-contain shrink-0"
+                        />
                         {frontCustomer.toffeeGiven
                           ? 'Eclairs Given'
                           : `Give Eclairs (INR ${ECLAIRS_VALUE_INR})`}
@@ -370,6 +412,13 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between border-b border-border pb-2">
                 <div className="flex items-center gap-2">
+                  <img
+                    src={PROP_SPRITES.bag}
+                    alt="Packing Bag"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 rounded-[4px] border border-border bg-surface object-contain p-0.5 shrink-0"
+                  />
                   <Box className="w-4 h-4 text-terracotta" strokeWidth={1.75} />
                   <h3 className="nm-heading text-sm">DELIVERY PACKING TABLE</h3>
                 </div>
@@ -486,6 +535,13 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
+                    <img
+                      src={PROP_SPRITES.router}
+                      alt="UPI Router"
+                      width={20}
+                      height={20}
+                      className="w-5 h-5 rounded-[4px] bg-midnight object-contain shrink-0"
+                    />
                     <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} />
                     [REBOOT ROUTER]
                   </span>

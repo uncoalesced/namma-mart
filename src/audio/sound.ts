@@ -8,6 +8,15 @@ import {
 
 type AudioContextCtor = typeof AudioContext;
 
+const SFX_WAV_MAP: Partial<Record<SoundEffectId, string>> = {
+  scan_beep: '/assets/sfx/sfx_scan.wav',
+  upi_chime: '/assets/sfx/sfx_upi.wav',
+  scooter_horn: '/assets/sfx/sfx_horn.wav',
+  cash_register: '/assets/sfx/sfx_cash.wav',
+  router_buzz: '/assets/sfx/sfx_alarm.wav',
+  order_expired: '/assets/sfx/sfx_error.wav',
+};
+
 function resolveAudioContextCtor(): AudioContextCtor | null {
   if (typeof globalThis === 'undefined') {
     return null;
@@ -77,7 +86,7 @@ export function createSoundEngine(): ISoundEngine {
     osc.stop(now + durationSec + 0.02);
   }
 
-  function play(id: SoundEffectId): void {
+  function playSynth(id: SoundEffectId): void {
     const audioCtx = ensureContext();
     if (!audioCtx) {
       return;
@@ -126,6 +135,32 @@ export function createSoundEngine(): ISoundEngine {
         return exhaustiveCheck;
       }
     }
+  }
+
+  function play(id: SoundEffectId): void {
+    if (disposed || muted) {
+      return;
+    }
+
+    const wavUrl = SFX_WAV_MAP[id];
+    if (
+      wavUrl &&
+      typeof window !== 'undefined' &&
+      typeof window.Audio === 'function'
+    ) {
+      try {
+        const audio = new window.Audio(wavUrl);
+        audio.volume = 0.65;
+        void audio.play().catch(() => {
+          playSynth(id);
+        });
+        return;
+      } catch {
+        // Fallback to Web Audio synthesizer
+      }
+    }
+
+    playSynth(id);
   }
 
   function setMuted(nextMuted: boolean): void {

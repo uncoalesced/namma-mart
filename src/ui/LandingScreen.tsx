@@ -11,6 +11,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { MosaicMark } from '../components/MosaicMark';
+import { ROLE_SPRITES } from '../assets/spriteManifest';
 import { QualityMode, SHIFT_CONFIG } from '../types/contracts';
 
 export interface LandingScreenProps {
@@ -158,12 +159,19 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
               key={card.index}
               className="border border-border rounded-[10px] bg-midnight p-4 flex flex-col justify-between gap-3"
             >
-              <div className="flex items-start gap-2">
-                <span className="nm-numeral text-xs px-1.5 py-0.5 rounded-[4px] bg-surface border border-border text-parchment shrink-0">
-                  {card.index}
-                </span>
-                <div className="space-y-1">
+              <div className="flex items-start gap-3">
+                <img
+                  src={ROLE_SPRITES[card.icon]}
+                  alt={card.title}
+                  width={44}
+                  height={44}
+                  className="w-11 h-11 rounded-[4px] border border-border bg-surface object-contain p-0.5 shrink-0"
+                />
+                <div className="space-y-1 flex-1">
                   <div className="flex items-center gap-1.5">
+                    <span className="nm-numeral text-xs px-1.5 py-0.5 rounded-[4px] bg-surface border border-border text-parchment shrink-0">
+                      {card.index}
+                    </span>
                     {renderRoleIcon(card.icon)}
                     <h2 className="nm-heading text-sm text-parchment">{card.title}</h2>
                   </div>

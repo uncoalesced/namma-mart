@@ -21,8 +21,8 @@ You are Joel's orchestrator for Namma Mart. Merge origin/feat/rajeev-3d-world an
   - `CHECK: npx wrangler pages deploy dist --project-name namma-mart` -> `EXPECT: live deployment verified at namma-mart.uncoalesced.com`
 
 ### Integration & Deploy Checklist
-- [ ] Fetch and merge `origin/feat/rajeev-3d-world` and `origin/feat/aaron-core-ui-audio` cleanly (zero file conflicts outside `src/App.tsx`).
-- [ ] Wire `src/App.tsx`: mount `createNammaMartScene` in a full-viewport `<div ref={canvasHostRef} />`, drive `requestAnimationFrame` `TICK` dispatches through `LocalSingleplayerAdapter`, trigger `ISoundEngine` cues on action/state transitions, and overlay `LandingScreen`, `GameHud`, `StationOverlay`, and `EndScreen`.
+- [x] Fetch and merge `origin/feat/rajeev-3d-world` and `origin/feat/aaron-core-ui-audio` cleanly (zero file conflicts outside `src/App.tsx`).
+- [x] Wire `src/App.tsx`: mount `createNammaMartScene` in a full-viewport `<div ref={canvasHostRef} />`, drive `requestAnimationFrame` `TICK` dispatches through `LocalSingleplayerAdapter`, trigger `ISoundEngine` cues on action/state transitions, and overlay `LandingScreen`, `GameHud`, `StationOverlay`, and `EndScreen`.
 - [ ] Verify `'gpu'` mode on RTX GPU and `'low-spec'` mode for Aaron's non-GPU laptop.
 - [ ] Build `dist/` in `E:\Z-Compiler\typescript\namma-mart` and deploy to Cloudflare Pages Free (`npx wrangler pages project create namma-mart --production-branch main`, `npx wrangler pages deploy dist --project-name namma-mart`), then bind custom domain `namma-mart.uncoalesced.com` in Cloudflare Pages DNS.
 

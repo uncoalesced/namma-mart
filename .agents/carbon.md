@@ -2,8 +2,19 @@
 
 Date: 2026-11-28
 
-I am generating a cohesive set of 14 individual, transparent 512x512 PNG game sprites for the Namma Mart request. Deliverables will be saved in `E:\namma-mart\assets_items_ui\` and packaged as `E:\namma-mart\assets_items_ui.zip`.
+## Completed deliverables
 
-The set includes 6 grocery items (`item_milk`, `item_maggi`, `item_coffee`, `item_chips`, `item_coconut`, `item_toffee`), 4 co-op role badges (`role_stock`, `role_billing`, `role_delivery`, `role_manager`), and 4 station props (`prop_upi_stand`, `prop_crate`, `prop_bag`, `prop_router`). Each will have a clean dark charcoal outline, centered isolated silhouette, no text in item icons, and true alpha transparency.
+The 14 individual PNG sprites are in `E:\namma-mart\assets_items_ui\`; the final archive is `E:\namma-mart\assets_items_ui.zip`.
 
-Art direction checked against `docs/DESIGN_SYSTEM.md` and `docs/MASTER.md`. The project uses Traditional tokens (midnight #091433, forest #394f3d, parchment #ebd6b4, terracotta #9c451b, oxblood #561118), while the user-provided sprite brief requires vivid grocery/role accent colors (yellow, blue, red, emerald, cream). I am retaining the item-specific hues from the brief and using the Traditional palette for ink, shadows, warm supporting accents, and secondary material colors. No changes to game source code are planned.
+- Grocery items: `item_milk.png`, `item_maggi.png`, `item_coffee.png`, `item_chips.png`, `item_coconut.png`, `item_toffee.png`.
+- Co-op role badges: `role_stock.png`, `role_billing.png`, `role_delivery.png`, `role_manager.png`.
+- Station props: `prop_upi_stand.png`, `prop_crate.png`, `prop_bag.png`, `prop_router.png`.
+
+All final PNGs are square 512x512 with alpha transparency. The ZIP was verified to contain exactly the 14 requested filenames.
+
+## Revision notes
+
+- Replaced `prop_bag.png` with a clean flat-vector kirana delivery bag, using only the local palette and the project's 9x9 MosaicMark treatment.
+- Reworked all four role portraits around the user's supplied protagonist references, with consistent face/hair/moustache cues and role-specific gear. Badges were clipped to circles and limited to the local five-color palette.
+- Left the six grocery item sprites unchanged per user direction.
+- Matched the project visual language in `docs/DESIGN_SYSTEM.md`: midnight `#091433`, forest `#394f3d`, parchment `#ebd6b4`, terracotta `#9c451b`, and oxblood `#561118`; no game source files were modified.

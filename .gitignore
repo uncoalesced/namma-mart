@@ -8,6 +8,8 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+assets_items_ui/
+assets_items_ui.zip
 AGENTS.md
 CLAUDE.md
 GEMINI.md
