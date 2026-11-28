@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <rect width="900" height="900" rx="160" fill="#091433"/>
+  <!-- 9x9 Mosaic mark: center cell (4,4) strictly empty -->
+  <circle cx="250" cy="150" r="31" fill="#394f3d"/>
+  <rect x="317" y="117" width="66" height="66" rx="8" fill="#ebd6b4"/>
+  <circle cx="450" cy="150" r="31" fill="#9c451b"/>
+  <rect x="517" y="117" width="66" height="66" rx="8" fill="#394f3d"/>
+  <circle cx="650" cy="150" r="31" fill="#ebd6b4"/>
+
+  <rect x="117" y="217" width="66" height="66" rx="8" fill="#394f3d"/>
+  <circle cx="250" cy="250" r="31" fill="#ebd6b4"/>
+  <circle cx="350" cy="250" r="31" fill="#9c451b"/>
+  <rect x="417" y="217" width="66" height="66" rx="8" fill="#ebd6b4"/>
+  <circle cx="550" cy="250" r="31" fill="#561118"/>
+  <rect x="617" y="217" width="66" height="66" rx="8" fill="#394f3d"/>
+  <circle cx="750" cy="250" r="31" fill="#9c451b"/>
+
+  <circle cx="150" cy="350" r="31" fill="#ebd6b4"/>
+  <rect x="217" y="317" width="66" height="66" rx="8" fill="#9c451b"/>
+  <circle cx="350" cy="350" r="31" fill="#394f3d"/>
+  <rect x="417" y="317" width="66" height="66" rx="8" fill="#ebd6b4"/>
+  <circle cx="550" cy="350" r="31" fill="#9c451b"/>
+  <circle cx="650" cy="350" r="31" fill="#ebd6b4"/>
+  <rect x="717" y="317" width="66" height="66" rx="8" fill="#561118"/>
+
+  <rect x="117" y="417" width="66" height="66" rx="8" fill="#561118"/>
+  <circle cx="250" cy="450" r="31" fill="#ebd6b4"/>
+  <rect x="317" y="417" width="66" height="66" rx="8" fill="#9c451b"/>
+  <!-- center (4,4) empty -->
+  <rect x="517" y="417" width="66" height="66" rx="8" fill="#394f3d"/>
+  <circle cx="650" cy="450" r="31" fill="#ebd6b4"/>
+  <circle cx="750" cy="450" r="31" fill="#9c451b"/>
+
+  <circle cx="150" cy="550" r="31" fill="#394f3d"/>
+  <rect x="217" y="517" width="66" height="66" rx="8" fill="#ebd6b4"/>
+  <circle cx="350" cy="550" r="31" fill="#561118"/>
+  <rect x="417" y="517" width="66" height="66" rx="8" fill="#394f3d"/>
+  <circle cx="550" cy="550" r="31" fill="#ebd6b4"/>
+  <rect x="617" y="517" width="66" height="66" rx="8" fill="#9c451b"/>
+  <circle cx="750" cy="550" r="31" fill="#394f3d"/>
+
+  <rect x="117" y="617" width="66" height="66" rx="8" fill="#9c451b"/>
+  <circle cx="250" cy="650" r="31" fill="#394f3d"/>
+  <circle cx="350" cy="650" r="31" fill="#ebd6b4"/>
+  <rect x="417" y="617" width="66" height="66" rx="8" fill="#9c451b"/>
+  <circle cx="550" cy="650" r="31" fill="#ebd6b4"/>
+  <rect x="617" y="617" width="66" height="66" rx="8" fill="#561118"/>
+  <circle cx="750" cy="650" r="31" fill="#ebd6b4"/>
+
+  <circle cx="250" cy="750" r="31" fill="#ebd6b4"/>
+  <rect x="317" y="717" width="66" height="66" rx="8" fill="#561118"/>
+  <circle cx="450" cy="750" r="31" fill="#394f3d"/>
+  <rect x="517" y="717" width="66" height="66" rx="8" fill="#ebd6b4"/>
+  <circle cx="650" cy="750" r="31" fill="#9c451b"/>
+</svg>
