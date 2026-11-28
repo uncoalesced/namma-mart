@@ -78,4 +78,4 @@ Nothing outside this table may be written. Never edit `src/types/contracts.ts`, 
 - Git: commit and push ONLY to `feat/aaron-core-ui-audio` (`git push -u origin feat/aaron-core-ui-audio`). Never push to `main`.
 
 ## 6. Report back
-- Paste the exact verbatim terminal output of `npm run lint:design`, `npx vitest run`, `npx tsc --noEmit`, and `npm run build` into `docs/log/aaron.md` before checking off tasks in `delegation/aaron.md`, committing, and pushing `feat/aaron-core-ui-audio`.
+- Paste the exact verbatim terminal output of `npm run lint:design`, `npx vitest run`, `npx tsc --noEmit`, and `npm run build` into `docs/log/aaron.md` before checking off tasks in `delegation/aaron.md`, post your ready ping in `.agents/aaron.md` (read `.agents/*.md` for messages from Joel), commit, and push `feat/aaron-core-ui-audio`.
