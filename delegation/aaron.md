@@ -79,3 +79,28 @@ Nothing outside this table may be written. Never edit `src/types/contracts.ts`, 
 
 ## 6. Report back
 - Paste the exact verbatim terminal output of `npm run lint:design`, `npx vitest run`, `npx tsc --noEmit`, and `npm run build` into `docs/log/aaron.md` before checking off tasks in `delegation/aaron.md`, post your ready ping in `.agents/aaron.md` (read `.agents/*.md` for messages from Joel), commit, and push `feat/aaron-core-ui-audio`.
+
+---
+
+## 7. Phase 2 (V2 Playtest Pivot - Bite-Sized Tasks)
+
+Read `delegation/V2_ROADMAP.md` first. Pull `origin/main` (note: `assets/logo/` is live now for your new logo and asset drops!). Tackle these 5 focused slices one at a time so it stays clean and manageable:
+
+Copyable V2 prompt for Antigravity (Carbon or Neon):
+```text
+Read delegation/V2_ROADMAP.md, delegation/aaron.md (Section 7), assets/logo/README.md, and src/types/contracts.ts first.
+Update src/core/*, src/ui/*, src/audio/*, and assets/logo/ on feat/aaron-core-ui-audio for Namma Mart V2:
+1) Add the new Namma Mart logo into assets/logo/ (Traditional palette only, zero gradients/banned copy).
+2) Replace the 90s time-trial with unlimited Day & Night play: LandingScreen lets player pick Normal (10 min = 1 day) or Hard (5 min = 1 day), and GameHud displays Day #, clock/time-of-day badge, and calmer realistic waves instead of simultaneous chaos pileups.
+3) Build the Upgrades & Delegation Menu so Manu Sloppington (Shopkeeper) can spend INR to hire helpers (Stock Boy Ramesh, Cashier Kavya, Packing Runner Suresh) and buy store/scooter upgrades.
+4) Build the Roadside Combat System: colliding with an auto or bike stops the scooter and opens a Pokemon-style Bangalore Showdown modal where Manu can either Pay to Escape ("Settlement Maadi") or Fight turn-by-turn with 4 Bangalore/Kannada moves.
+5) Expand src/ui/bangaloreCopy.ts with Manu Sloppington lore, Kannada/Kanglish lines, and Bangalore inside jokes (zero emojis, zero em-dashes, zero banned phrases).
+Write Vitest unit tests for Day/Night clock, helper auto-delegation, and combat resolution; verify npm run lint:design, npx vitest run, and npm run build before pushing feat/aaron-core-ui-audio.
+```
+
+### V2 Checklist (Do One Slice At A Time)
+- [ ] **Logo & New Assets (`assets/logo/`):** Drop the new Namma Mart logo into `assets/logo/` (follow `assets/logo/README.md`) and wire into `LandingScreen.tsx` / `GameHud.tsx`.
+- [ ] **Unlimited Day/Night + Realistic Pacing (`src/core/gameState.ts`, `src/core/events.ts`, `src/ui/LandingScreen.tsx`, `src/ui/GameHud.tsx`):** Remove the 90s hard cutoff; add `Normal (10m/day)` and `Hard (5m/day)` toggle on `LandingScreen`; pace walk-ins, deliveries, and events realistically by time-of-day (Morning / Afternoon / Evening / Night) with breathing room.
+- [ ] **Manu Sloppington Upgrade & Delegation Menu (`src/core/upgrades.ts`, `src/ui/UpgradeMenu.tsx`):** Spend INR to hire Ramesh (auto-restock), Kavya (auto-bill + Eclairs change), Suresh (auto-pack), plus Backup Router, Tuned Scooter, and Filter Coffee Flask upgrades.
+- [ ] **Roadside Combat System (`src/core/combat.ts`, `src/ui/RoadsideCombatModal.tsx`):** Triggered on auto/bike hit; offers `Pay to Escape` (instant INR settlement) OR turn-based Pokemon-style fight (HP/Patience bars + 4 Bangalore moves like *Kannada Flex*, *Horn Stun*, *Filter Coffee Splash*, *Call Corporator*).
+- [ ] **Kannada, Bangalore References & Inside Jokes (`src/ui/bangaloreCopy.ts`) + Vitest Tests:** Add authentic Kannada/Kanglish lines, Manu Sloppington references, and unit tests covering Day/Night progression, helper delegation, and combat win/lose/pay outcomes.

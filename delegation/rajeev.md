@@ -68,3 +68,28 @@ Nothing outside this table may be written. Never edit `src/types/contracts.ts` o
 ## 6. Report back
 - Before building: if any type in `src/types/contracts.ts` blocks you, stop and flag it in `docs/log/rajeev.md` immediately.
 - Log measured outputs of `npm run lint:design`, `npx tsc --noEmit`, and `npm run build` in `docs/log/rajeev.md`, check boxes above, post status in `.agents/rajeev.md` (read `.agents/*.md` first), commit, and push `feat/rajeev-3d-world`.
+
+---
+
+## 7. Phase 2 (V2 Playtest Pivot - Bite-Sized Tasks)
+
+Read `delegation/V2_ROADMAP.md` first. Pull `origin/main` after Joel lands the V2 `src/types/contracts.ts` update, then tackle these 5 focused items one by one:
+
+Copyable V2 prompt for Hermes (GPT-6 Luna):
+```text
+Read delegation/V2_ROADMAP.md, delegation/rajeev.md (Section 7), and src/types/contracts.ts first.
+Update src/scene/* on feat/rajeev-3d-world for Namma Mart V2:
+1) Fix BangaloreStreet.ts road rendering (solid grounded asphalt, curbs, sidewalks, roadside Indiranagar shopfronts, clean store-to-road seam).
+2) Switch World3D.ts to a Pokemon-style 3D fixed overhead 3/4 camera angle following Manu Sloppington smoothly across both store and street (no jarring angle flip).
+3) Add Day/Night lighting & sky transitions synced to state.timeOfDay (streetlamps + warm kirana lights at evening/night).
+4) Add Karnataka Rajyotsava flags/buntings outside Namma Mart and along 100ft Road (using PALETTE_THREE tokens only so npm run lint:design passes).
+5) Add Bangalore two-wheeler bikes alongside auto-rickshaws on the road; when Manu hits a bike or auto, halt the scooter and emit the roadside encounter collision with vehicle type ('auto' | 'bike').
+Run npm run lint:design, npx vitest run, and npm run build before pushing feat/rajeev-3d-world.
+```
+
+### V2 Checklist (Do One Item At A Time)
+- [ ] **Fix Road Rendering (`BangaloreStreet.ts`):** Continuous grounded asphalt plane (`y = 0`), raised curbs, sidewalks, Indiranagar shopfronts/trees lining both sides, zero floating geometry or z-fighting.
+- [ ] **Pokemon-Style Overhead Fixed Camera (`World3D.ts`):** Elevated fixed-angle 3/4 overhead camera smoothly tracking Manu Sloppington in both store and street zones (consistent angle, clean readability).
+- [ ] **Day & Night Lighting (`World3D.ts` + `KiranaInterior.ts` + `BangaloreStreet.ts`):** Smooth light/sky shift from Dawn -> Day -> Evening -> Night driven by `state.timeOfDay`, with warm kirana bulbs and streetlamps switching on at dusk.
+- [ ] **Karnataka Flags (`KiranaInterior.ts` + `BangaloreStreet.ts`):** Add Karnataka flag poles outside the storefront and festive street buntings along 100ft Road using `PALETTE_THREE`.
+- [ ] **Bikes + Autos & Stop-on-Hit (`BangaloreStreet.ts` + `InputController.ts`):** Add low-poly two-wheeler bikes alongside autos; colliding stops scooter movement immediately and dispatches the encounter trigger (`'auto'` or `'bike'`) so Aaron's Roadside Combat modal opens.

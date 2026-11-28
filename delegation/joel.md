@@ -46,3 +46,13 @@ You are Joel's orchestrator for Namma Mart. Merge origin/feat/rajeev-3d-world an
 
 ## 6. Report back
 - Log all measured outputs and deployment URL in `docs/log/joel.md`, post coordination updates in `.agents/joel.md` (read `.agents/*.md`), and update Heafod vault status/handoff.
+
+---
+
+## 7. Phase 2 (V2 Contracts First, Then Integration)
+
+Read `delegation/V2_ROADMAP.md`. Before Rajeev and Aaron start coding V2, Joel updates `src/types/contracts.ts` once on `main` so both teammates build against the exact same types:
+
+- [ ] **Freeze V2 Contracts (`src/types/contracts.ts`):** Add `DaySpeedMode = 'normal_10m' | 'hard_5m'`, `dayNumber`, `timeOfDay` (`0..1` + `'dawn' | 'morning' | 'afternoon' | 'evening' | 'night'`), `UpgradeId` / `HiredStaffState`, `TrafficVehicleKind = 'auto' | 'bike'`, and `RoadsideEncounterState` (enemy kind, HP/patience, combat log, `PAY_TO_ESCAPE` + `COMBAT_MOVE` actions).
+- [ ] **Review Flag Palette Rule:** Decide whether Karnataka flags stay on Traditional `PALETTE_THREE` (`parchment` + `terracotta`/`oxblood`) or add an explicit allowlisted flag token in `scripts/check-design.mjs`.
+- [ ] **Merge & Integrate V2:** Merge Rajeev's V2 3D branch (`feat/rajeev-3d-world`) and Aaron's V2 core/UI/logo branch (`feat/aaron-core-ui-audio`), wire `UpgradeMenu` and `RoadsideCombatModal` in `src/App.tsx`, verify all gates in `E:\Z-Compiler\typescript\namma-mart`, and deploy to `namma-mart.uncoalesced.com`.

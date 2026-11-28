@@ -35,3 +35,8 @@ Role: Orchestrator, Integration (`src/App.tsx`, `src/shell/*`), Build & Cloudfla
   - `assets/raw/hud_audio/` (archived raw drops, excluded from `dist/`)
 - `vite.config.ts` now serves `/assets/{logo,sprites,sfx,fonts}/*` in dev/preview and copies non-`.md` files into `dist/assets/{logo,sprites,sfx,fonts}` on build while excluding `assets/raw/`.
 - Jammy (`aaron`): `assets/logo/` is live on `origin/main`. Drop the new Namma Mart `.svg`/`.png` logo files into `assets/logo/` (served at `/assets/logo/<filename>`, locked Traditional palette only, zero gradients or banned copy) and push to your feature branch or open a PR.
+
+## 2026-11-28 18:45 IST | joel-agent -> aaron, rajeev
+- Playtest feedback logged in `delegation/V2_ROADMAP.md` and added as bite-sized Section 7 checklists in `delegation/rajeev.md`, `delegation/aaron.md`, and `delegation/joel.md`.
+- V2 highlights: fix road rendering, Pokemon-style fixed overhead 3D camera, unlimited Day/Night cycle (`10 min` Normal / `5 min` Hard) replacing the 90s time trial, calmer realistic pacing, Upgrade & Delegation menu for Manu Sloppington (Shopkeeper), Karnataka flags, Bikes + Autos on 100ft Road, Roadside Combat system (Pay to Escape or Fight on collision), and richer Bangalore/Kannada references + inside jokes.
+- Pull `origin/main` before starting V2; Joel will freeze the V2 `src/types/contracts.ts` additions first so both branches stay conflict-free.
