@@ -45,4 +45,4 @@ You are Joel's orchestrator for Namma Mart. Merge origin/feat/rajeev-3d-world an
 - Maintain strict Traditional palette and `uncoalesced` anti-slop rules; never bypass `scripts/check-design.mjs`.
 
 ## 6. Report back
-- Log all measured outputs and deployment URL in `docs/log/joel.md` and update Heafod vault status/handoff.
+- Log all measured outputs and deployment URL in `docs/log/joel.md`, post coordination updates in `.agents/joel.md` (read `.agents/*.md`), and update Heafod vault status/handoff.
