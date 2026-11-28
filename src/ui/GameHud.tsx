@@ -3,8 +3,10 @@ import React from 'react';
 import {
   AlertTriangle,
   Bike,
+  Box,
   Clock,
   Coffee,
+  Package,
   Star,
   Store,
   Volume2,
@@ -12,6 +14,7 @@ import {
 } from 'lucide-react';
 import { GameState, SHIFT_CONFIG } from '../types/contracts';
 import { getEventMetadata } from '../core/events';
+import { getLowStockItems } from '../core/items';
 
 export interface GameHudProps {
   state: GameState;
@@ -35,6 +38,11 @@ export const GameHud: React.FC<GameHudProps> = ({
   const timerUrgent = state.timerSec <= 15;
   const coffeeActive = state.coffeeBoostSec > 0;
   const eventMeta = getEventMetadata(state.activeEvent);
+  const lowStockCount = getLowStockItems(state.shelfStock, 1).length;
+  const openTickets = state.deliveryTickets.filter(
+    (o) => o.status === 'packing' || o.status === 'ready_for_scooter'
+  );
+  const hasReadyTicket = openTickets.some((o) => o.status === 'ready_for_scooter');
 
   return (
     <div className="fixed inset-x-0 top-0 z-20 pointer-events-none">
@@ -100,6 +108,33 @@ export const GameHud: React.FC<GameHudProps> = ({
             )}
             <span>{state.player.zone === 'street' ? 'STREET' : 'STORE'}</span>
           </div>
+
+          {lowStockCount > 0 && (
+            <div
+              className="px-2.5 py-1.5 rounded-[4px] border border-parchment bg-oxblood text-parchment flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider"
+              aria-label="Low Stock Alert"
+            >
+              <Package className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+              <span className="nm-numeral">LOW STOCK: {lowStockCount}</span>
+            </div>
+          )}
+
+          {openTickets.length > 0 && (
+            <div
+              className={`px-2.5 py-1.5 rounded-[4px] border flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider ${
+                hasReadyTicket
+                  ? 'bg-terracotta border-parchment text-parchment'
+                  : 'bg-surface border-border text-parchment'
+              }`}
+              aria-label="Active Delivery Tickets"
+            >
+              <Box className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+              <span className="nm-numeral">
+                TICKETS: {openTickets.length}
+                {hasReadyTicket ? ' (READY)' : ''}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2">

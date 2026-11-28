@@ -79,7 +79,7 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
         </div>
 
         {activeOrder ? (
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-muted">{activeOrder.platform.toUpperCase()}</span>
               <span className="nm-numeral text-parchment">
@@ -87,29 +87,64 @@ export const StationOverlay: React.FC<StationOverlayProps> = ({ state, onAction 
               </span>
             </div>
             <p className="text-sm text-parchment font-medium">{activeOrder.customerArea}</p>
-            <p className="nm-numeral text-xs text-muted">
-              Dropoff Target: {activeOrder.dropoffDistanceM}m
-            </p>
-            <div className="flex items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() =>
-                  onAction({ type: 'COMPLETE_STREET_DELIVERY', orderId: activeOrder.id })
-                }
-                className="flex-1 px-3 py-2 rounded-[4px] bg-forest border border-parchment text-parchment font-mono text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
-                Complete Dropoff
-              </button>
-              <button
-                type="button"
-                onClick={() => onAction({ type: 'SCOOTER_HORN' })}
-                className="px-3 py-2 rounded-[4px] bg-surface border border-border text-parchment font-mono text-xs uppercase cursor-pointer flex items-center gap-1"
-              >
-                <Volume2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-                Horn
-              </button>
-            </div>
+            {(() => {
+              const distancePct = Math.min(
+                100,
+                Math.max(
+                  0,
+                  Math.round((state.player.z / activeOrder.dropoffDistanceM) * 100)
+                )
+              );
+              const atDropoff = state.player.z >= activeOrder.dropoffDistanceM - 8;
+              return (
+                <>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="text-muted">
+                        {atDropoff ? 'AT DROPOFF ZONE' : 'EN ROUTE'}
+                      </span>
+                      <span className="nm-numeral text-parchment">
+                        {Math.max(0, Math.round(state.player.z))}m /{' '}
+                        {activeOrder.dropoffDistanceM}m
+                      </span>
+                    </div>
+                    <div className="h-2 w-full bg-surface border border-border rounded-[4px] overflow-hidden">
+                      <div
+                        className={`h-full transition-all duration-150 ${
+                          atDropoff ? 'bg-forest' : 'bg-terracotta'
+                        }`}
+                        style={{ width: `${distancePct}%` }}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onAction({
+                          type: 'COMPLETE_STREET_DELIVERY',
+                          orderId: activeOrder.id,
+                        })
+                      }
+                      className={`flex-1 px-3 py-2 rounded-[4px] border border-parchment text-parchment font-mono text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-1.5 ${
+                        atDropoff ? 'bg-forest' : 'bg-terracotta'
+                      }`}
+                    >
+                      <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      {atDropoff ? 'Drop Off Now' : 'Complete Dropoff'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onAction({ type: 'SCOOTER_HORN' })}
+                      className="px-3 py-2 rounded-[4px] bg-surface border border-border text-parchment font-mono text-xs uppercase cursor-pointer flex items-center gap-1"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      Horn
+                    </button>
+                  </div>
+                </>
+              );
+            })()}
           </div>
         ) : (
           <div className="space-y-2">

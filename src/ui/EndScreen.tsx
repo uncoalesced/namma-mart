@@ -1,10 +1,14 @@
 // Engineered by uncoalesced
-import React from 'react';
-import { RotateCcw, Star } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, Copy, RotateCcw, Star } from 'lucide-react';
 import { MosaicMark } from '../components/MosaicMark';
 import { GameState, SHIFT_CONFIG } from '../types/contracts';
 import { isShiftWon } from '../core/gameState';
-import { generateGoogleMapsReviews } from './bangaloreCopy';
+import {
+  formatReceiptText,
+  generateGoogleMapsReviews,
+  getShiftRank,
+} from './bangaloreCopy';
 
 export interface EndScreenProps {
   state: GameState;
@@ -12,8 +16,20 @@ export interface EndScreenProps {
 }
 
 export const EndScreen: React.FC<EndScreenProps> = ({ state, onPlayAgain }) => {
+  const [copied, setCopied] = useState(false);
   const won = isShiftWon(state);
+  const rank = getShiftRank(state);
   const reviews = generateGoogleMapsReviews(state);
+
+  function handleCopyReceipt(): void {
+    const text = formatReceiptText(state);
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(text).then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  }
 
   const summaryRows: Array<{ label: string; value: string }> = [
     {
@@ -68,6 +84,14 @@ export const EndScreen: React.FC<EndScreenProps> = ({ state, onPlayAgain }) => {
           </span>
         </header>
 
+        <div className="border border-border rounded-[10px] bg-midnight text-parchment px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <p className="nm-eyebrow">KIRANA RANK</p>
+            <p className="nm-heading text-base text-parchment">{rank.title}</p>
+          </div>
+          <p className="text-xs text-muted">{rank.subtitle}</p>
+        </div>
+
         <div className="border border-border rounded-[10px] divide-y divide-border overflow-hidden">
           {summaryRows.map((row) => (
             <div
@@ -108,14 +132,28 @@ export const EndScreen: React.FC<EndScreenProps> = ({ state, onPlayAgain }) => {
           <span className="font-mono text-xs text-midnight">
             THANK YOU FOR SERVING INDIRANAGAR
           </span>
-          <button
-            type="button"
-            onClick={onPlayAgain}
-            className="px-5 py-2.5 bg-terracotta text-parchment border border-midnight rounded-[4px] font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-oxblood transition-colors duration-150 cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" strokeWidth={1.75} />
-            Play Again
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyReceipt}
+              className="px-4 py-2.5 bg-midnight text-parchment border border-midnight rounded-[4px] font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-surface transition-colors duration-150 cursor-pointer"
+            >
+              {copied ? (
+                <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
+              ) : (
+                <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />
+              )}
+              {copied ? 'Copied' : 'Copy Receipt'}
+            </button>
+            <button
+              type="button"
+              onClick={onPlayAgain}
+              className="px-5 py-2.5 bg-terracotta text-parchment border border-midnight rounded-[4px] font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-oxblood transition-colors duration-150 cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" strokeWidth={1.75} />
+              Play Again
+            </button>
+          </div>
         </footer>
       </section>
     </div>

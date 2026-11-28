@@ -102,3 +102,47 @@ export function generateGoogleMapsReviews(state: GameState): GoogleMapsReview[] 
 
   return reviews;
 }
+
+export interface ShiftRank {
+  title: string;
+  subtitle: string;
+}
+
+export function getShiftRank(state: GameState): ShiftRank {
+  const won = isShiftWon(state);
+  if (won && state.revenueInr >= SHIFT_CONFIG.TARGET_REVENUE_INR + 1500 && state.rating >= 4.5) {
+    return {
+      title: 'INDIRANAGAR LEGEND',
+      subtitle: 'Zero panic from 12th Main to Silk Board.',
+    };
+  }
+  if (won) {
+    return {
+      title: '100FT ROAD HUSTLER',
+      subtitle: 'Target cleared with authentic Bangalore speed.',
+    };
+  }
+  if (state.revenueInr >= SHIFT_CONFIG.TARGET_REVENUE_INR * 0.7) {
+    return {
+      title: 'SILK BOARD SURVIVOR',
+      subtitle: 'Close run. One more express delivery seals it.',
+    };
+  }
+  return {
+    title: 'STUCK IN DOMLUR TRAFFIC',
+    subtitle: 'Friday 7 PM rush won this round. Brew more filter coffee.',
+  };
+}
+
+export function formatReceiptText(state: GameState): string {
+  const verdict = isShiftWon(state) ? 'SHIFT TARGET MET' : 'TARGET MISSED';
+  const rank = getShiftRank(state);
+  return [
+    'NAMMA MART INDIRANAGAR - SHIFT RECEIPT',
+    `Result: ${verdict} | Rank: ${rank.title}`,
+    `Revenue: INR ${state.revenueInr.toLocaleString('en-IN')} / ${SHIFT_CONFIG.TARGET_REVENUE_INR.toLocaleString('en-IN')}`,
+    `Google Maps Rating: ${state.rating.toFixed(2)} / 5.00`,
+    `Deliveries: ${state.stats.deliveriesCompleted} | Walk-ins: ${state.stats.walkInsServed} | Eclairs: ${state.stats.toffeeChangesGiven}`,
+    `Chaos Resolved: ${state.stats.eventsResolved} | Expired: ${state.stats.ordersExpired}`,
+  ].join('\n');
+}

@@ -1,5 +1,10 @@
 // Engineered by uncoalesced
-import { ISoundEngine, SoundEffectId } from '../types/contracts';
+import {
+  GameAction,
+  GameState,
+  ISoundEngine,
+  SoundEffectId,
+} from '../types/contracts';
 
 type AudioContextCtor = typeof AudioContext;
 
@@ -147,4 +152,96 @@ export function createSoundEngine(): ISoundEngine {
     isMuted,
     dispose,
   };
+}
+
+export function playSoundForAction(
+  sound: ISoundEngine,
+  action: GameAction,
+  prevState: GameState,
+  nextState: GameState
+): void {
+  if (nextState.stats.ordersExpired > prevState.stats.ordersExpired) {
+    sound.play('order_expired');
+    return;
+  }
+
+  switch (action.type) {
+    case 'SCAN_WALKIN_ITEM': {
+      const prevScanned = prevState.walkInQueue[0]?.scannedItems.length ?? 0;
+      const nextScanned = nextState.walkInQueue[0]?.scannedItems.length ?? 0;
+      if (nextScanned > prevScanned) {
+        sound.play('scan_beep');
+      }
+      break;
+    }
+    case 'PACK_ORDER_ITEM': {
+      const prevOrder = prevState.deliveryTickets.find((o) => o.id === action.orderId);
+      const nextOrder = nextState.deliveryTickets.find((o) => o.id === action.orderId);
+      if (
+        prevOrder &&
+        nextOrder &&
+        nextOrder.packedItems.length > prevOrder.packedItems.length
+      ) {
+        sound.play('scan_beep');
+      }
+      break;
+    }
+    case 'COMPLETE_WALKIN_PAYMENT': {
+      if (nextState.stats.walkInsServed > prevState.stats.walkInsServed) {
+        sound.play('upi_chime');
+      } else if (nextState.upiFrozenSec > 0) {
+        sound.play('router_buzz');
+      }
+      break;
+    }
+    case 'COMPLETE_STREET_DELIVERY': {
+      if (nextState.stats.deliveriesCompleted > prevState.stats.deliveriesCompleted) {
+        sound.play('upi_chime');
+      }
+      break;
+    }
+    case 'GIVE_TOFFEE_CHANGE': {
+      if (nextState.stats.toffeeChangesGiven > prevState.stats.toffeeChangesGiven) {
+        sound.play('cash_register');
+      }
+      break;
+    }
+    case 'SETTLE_CARRY_BAG': {
+      if (prevState.carryBagDisputeActive && !nextState.carryBagDisputeActive) {
+        sound.play('cash_register');
+      }
+      break;
+    }
+    case 'SCOOTER_HORN': {
+      sound.play('scooter_horn');
+      break;
+    }
+    case 'MASH_REBOOT_ROUTER': {
+      if (
+        nextState.routerRebootProgress !== prevState.routerRebootProgress ||
+        (prevState.upiFrozenSec > 0 && nextState.upiFrozenSec === 0)
+      ) {
+        sound.play('router_buzz');
+      }
+      break;
+    }
+    case 'TRIGGER_COFFEE_BOOST': {
+      if (prevState.coffeeBoostSec <= 0 && nextState.coffeeBoostSec > 0) {
+        sound.play('coffee_boost');
+      }
+      break;
+    }
+    case 'SCOOTER_COLLISION': {
+      sound.play('order_expired');
+      break;
+    }
+    case 'TICK': {
+      if (prevState.activeEvent !== 'UPI_DOWN' && nextState.activeEvent === 'UPI_DOWN') {
+        sound.play('router_buzz');
+      }
+      break;
+    }
+    default:
+      break;
+  }
 }

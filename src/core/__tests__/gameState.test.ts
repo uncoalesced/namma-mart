@@ -10,8 +10,13 @@ import {
   gameReducer,
   isShiftWon,
 } from '../index';
-import { createSoundEngine } from '../../audio/sound';
-import { SHIFT_CONFIG } from '../../types/contracts';
+import { createSoundEngine, playSoundForAction } from '../../audio/sound';
+import {
+  formatReceiptText,
+  generateGoogleMapsReviews,
+  getShiftRank,
+} from '../../ui/bangaloreCopy';
+import { GameAction, ISoundEngine, SHIFT_CONFIG } from '../../types/contracts';
 
 describe('Namma Mart deterministic game core', () => {
   it('initializes with 90s timer, 5.0 rating, and 5 full shelves', () => {
@@ -319,5 +324,201 @@ describe('Namma Mart deterministic game core', () => {
     sound.setMuted(true);
     expect(sound.isMuted()).toBe(true);
     sound.dispose();
+  });
+
+  it('blocks scanning and packing on empty shelves until restocked', () => {
+    let state = gameReducer(createInitialState('low-spec'), {
+      type: 'START_SHIFT',
+    });
+    state = {
+      ...state,
+      shelfStock: {
+        ...state.shelfStock,
+        nandini_milk: 0,
+      },
+    };
+
+    const blockedScan = gameReducer(state, {
+      type: 'SCAN_WALKIN_ITEM',
+      itemId: 'nandini_milk',
+    });
+    expect(blockedScan.walkInQueue[0].scannedItems).toHaveLength(0);
+
+    const orderId = state.deliveryTickets[0].id;
+    const blockedPack = gameReducer(state, {
+      type: 'PACK_ORDER_ITEM',
+      orderId,
+      itemId: 'nandini_milk',
+    });
+    expect(blockedPack.deliveryTickets[0].packedItems).toHaveLength(0);
+
+    state = gameReducer(state, {
+      type: 'RESTOCK_SHELF',
+      itemId: 'nandini_milk',
+    });
+    expect(state.shelfStock.nandini_milk).toBe(5);
+
+    const okScan = gameReducer(state, {
+      type: 'SCAN_WALKIN_ITEM',
+      itemId: 'nandini_milk',
+    });
+    expect(okScan.walkInQueue[0].scannedItems).toEqual(['nandini_milk']);
+  });
+
+  it('completes a full 60fps 90-second winning shift with all chaos events resolved', () => {
+    let state = gameReducer(createInitialState('low-spec'), {
+      type: 'START_SHIFT',
+      qualityMode: 'low-spec',
+    });
+
+    const seenEvents = new Set<string>();
+    const dt = 1 / 60;
+
+    for (let frame = 0; frame < 90 * 60 + 5 && state.phase === 'playing'; frame++) {
+      state = gameReducer(state, { type: 'TICK', dtSec: dt });
+      if (state.activeEvent !== 'NONE') {
+        seenEvents.add(state.activeEvent);
+      }
+
+      // Resolve chaos events immediately as an active player would
+      if (state.upiFrozenSec > 0) {
+        state = gameReducer(state, { type: 'MASH_REBOOT_ROUTER' });
+      }
+      if (state.carryBagDisputeActive) {
+        state = gameReducer(state, { type: 'SETTLE_CARRY_BAG' });
+      }
+      if (state.spillActive) {
+        state = gameReducer(state, { type: 'SWEEP_SPILL' });
+      }
+      if (state.coffeeBoostSec <= 0 && frame % 600 === 0) {
+        state = gameReducer(state, { type: 'TRIGGER_COFFEE_BOOST' });
+      }
+
+      // Restock any low shelves
+      for (const itemId of ITEM_IDS) {
+        if (state.shelfStock[itemId] <= 1) {
+          state = gameReducer(state, { type: 'RESTOCK_SHELF', itemId });
+        }
+      }
+
+      // Serve walk-in customers
+      if (state.walkInQueue.length > 0 && state.upiFrozenSec === 0) {
+        const customer = state.walkInQueue[0];
+        const nextItem = customer.items[customer.scannedItems.length];
+        if (nextItem) {
+          state = gameReducer(state, { type: 'SCAN_WALKIN_ITEM', itemId: nextItem });
+        } else if (customer.needsToffeeChange && !customer.toffeeGiven) {
+          state = gameReducer(state, { type: 'GIVE_TOFFEE_CHANGE' });
+        } else {
+          state = gameReducer(state, { type: 'COMPLETE_WALKIN_PAYMENT' });
+        }
+      }
+
+      // Pack and deliver scooter orders
+      const packingOrder = state.deliveryTickets.find((o) => o.status === 'packing');
+      if (packingOrder) {
+        const nextPackItem = packingOrder.items[packingOrder.packedItems.length];
+        if (nextPackItem) {
+          state = gameReducer(state, {
+            type: 'PACK_ORDER_ITEM',
+            orderId: packingOrder.id,
+            itemId: nextPackItem,
+          });
+        }
+      }
+
+      const readyOrder = state.deliveryTickets.find((o) => o.status === 'ready_for_scooter');
+      if (readyOrder && state.player.zone === 'store') {
+        state = gameReducer(state, { type: 'MOUNT_SCOOTER', orderId: readyOrder.id });
+      }
+
+      if (state.player.zone === 'street' && state.activeOrderId) {
+        state = gameReducer(state, {
+          type: 'COMPLETE_STREET_DELIVERY',
+          orderId: state.activeOrderId,
+        });
+        state = gameReducer(state, { type: 'RETURN_TO_STORE' });
+      }
+    }
+
+    expect(state.phase).toBe('ended');
+    expect(state.timerSec).toBe(0);
+    expect(seenEvents.has('UPI_DOWN')).toBe(true);
+    expect(seenEvents.has('RAIN_SURGE')).toBe(true);
+    expect(seenEvents.has('SILK_BOARD_RUSH')).toBe(true);
+    expect(isShiftWon(state)).toBe(true);
+    expect(state.revenueInr).toBeGreaterThanOrEqual(SHIFT_CONFIG.TARGET_REVENUE_INR);
+    expect(state.rating).toBeGreaterThanOrEqual(SHIFT_CONFIG.MIN_WIN_RATING);
+  });
+
+  it('triggers all 7 SoundEffectIds via playSoundForAction', () => {
+    const played: string[] = [];
+    const mockSound: ISoundEngine = {
+      play: (id) => played.push(id),
+      setMuted: () => {},
+      isMuted: () => false,
+      dispose: () => {},
+    };
+
+    const dispatchWithSound = (
+      state: ReturnType<typeof createInitialState>,
+      action: GameAction
+    ) => {
+      const next = gameReducer(state, action);
+      playSoundForAction(mockSound, action, state, next);
+      return next;
+    };
+
+    let state = gameReducer(createInitialState('low-spec'), { type: 'START_SHIFT' });
+    state = dispatchWithSound(state, {
+      type: 'SCAN_WALKIN_ITEM',
+      itemId: state.walkInQueue[0].items[0],
+    });
+    state = dispatchWithSound(state, {
+      type: 'SCAN_WALKIN_ITEM',
+      itemId: state.walkInQueue[0].items[1],
+    });
+    state = dispatchWithSound(state, { type: 'GIVE_TOFFEE_CHANGE' });
+    state = dispatchWithSound(state, { type: 'COMPLETE_WALKIN_PAYMENT' });
+    state = dispatchWithSound(state, { type: 'SCOOTER_HORN' });
+    state = dispatchWithSound(state, { type: 'TRIGGER_COFFEE_BOOST' });
+    state = dispatchWithSound(state, { type: 'TICK', dtSec: 20 });
+    state = dispatchWithSound(state, { type: 'MASH_REBOOT_ROUTER' });
+    state = dispatchWithSound(state, { type: 'SCOOTER_COLLISION' });
+
+    expect(played).toContain('scan_beep');
+    expect(played).toContain('cash_register');
+    expect(played).toContain('upi_chime');
+    expect(played).toContain('scooter_horn');
+    expect(played).toContain('coffee_boost');
+    expect(played).toContain('router_buzz');
+    expect(played).toContain('order_expired');
+  });
+
+  it('generates Bangalore shift rank, receipt text, and Google Maps reviews', () => {
+    const winningState = {
+      ...createInitialState('low-spec'),
+      phase: 'ended' as const,
+      revenueInr: 8200,
+      rating: 4.8,
+      stats: {
+        walkInsServed: 10,
+        deliveriesCompleted: 5,
+        ordersExpired: 0,
+        toffeeChangesGiven: 3,
+        eventsResolved: 4,
+        scooterCollisions: 0,
+      },
+    };
+
+    const rank = getShiftRank(winningState);
+    expect(rank.title).toBe('INDIRANAGAR LEGEND');
+
+    const receipt = formatReceiptText(winningState);
+    expect(receipt).toContain('SHIFT TARGET MET');
+    expect(receipt).toContain('INDIRANAGAR LEGEND');
+
+    const reviews = generateGoogleMapsReviews(winningState);
+    expect(reviews).toHaveLength(3);
   });
 });
