@@ -67,4 +67,4 @@ Nothing outside this table may be written. Never edit `src/types/contracts.ts` o
 
 ## 6. Report back
 - Before building: if any type in `src/types/contracts.ts` blocks you, stop and flag it in `docs/log/rajeev.md` immediately.
-- Log measured outputs of `npm run lint:design`, `npx tsc --noEmit`, and `npm run build` in `docs/log/rajeev.md`, check boxes above, commit, and push `feat/rajeev-3d-world`.
+- Log measured outputs of `npm run lint:design`, `npx tsc --noEmit`, and `npm run build` in `docs/log/rajeev.md`, check boxes above, post status in `.agents/rajeev.md` (read `.agents/*.md` first), commit, and push `feat/rajeev-3d-world`.
